@@ -2,3 +2,17 @@
 .pt-candidate:disabled{opacity:.56;cursor:not-allowed}.pt-candidate.stale{border-style:dashed}.pt-candidate.stale em{color:#e7bd84}
 
 .pt-pattern-insights{display:grid;gap:6px;margin-top:14px;padding:12px;border:1px solid rgba(131,241,206,.12);border-radius:9px;background:rgba(255,255,255,.02)}.pt-pattern-insights>b{color:#bcebdd;font-size:10px}.pt-pattern-insights span{color:#8ea2b5;font-size:9px}
+
+/* Part Two v2 glassmorphism */
+.part-two-lab{background:linear-gradient(135deg,rgba(12,25,42,.76),rgba(7,16,30,.68));backdrop-filter:blur(24px) saturate(145%);-webkit-backdrop-filter:blur(24px) saturate(145%);border:1px solid rgba(151,231,226,.24);box-shadow:0 24px 70px rgba(0,0,0,.36),inset 0 1px rgba(255,255,255,.12)}
+.pt-ledger,.pt-learning,.pt-duration-view,.pt-category-card,.pt-candidate,.pt-position,.pt-session-summary,.pt-message,.pt-fee-settings,.pt-sold-ledger{background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.025));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-color:rgba(180,229,235,.16);box-shadow:inset 0 1px rgba(255,255,255,.06),0 8px 24px rgba(0,0,0,.12)}
+.pt-category-card:hover,.pt-candidate.chosen{background:linear-gradient(145deg,rgba(94,220,205,.18),rgba(255,255,255,.045));box-shadow:0 12px 34px rgba(54,206,194,.12),inset 0 1px rgba(255,255,255,.12)}
+.pt-fee-settings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0;padding:15px;border:1px solid rgba(131,241,206,.2);border-radius:12px}
+.pt-fee-settings label{display:grid;gap:7px;color:#b6c9d8;font-size:10px}
+.pt-fee-settings input{width:100%;padding:10px 11px;border:1px solid rgba(180,229,235,.22);border-radius:8px;background:rgba(4,12,24,.5);color:#eff8ff;font:inherit}
+.pt-fee-settings small{grid-column:1/-1;color:#91a6b9;font-size:9px;line-height:1.5}
+.pt-active-label{margin:12px 0 8px;color:#83e7d1;font-size:9px;font-weight:900;letter-spacing:1.3px}
+.pt-sold-ledger{display:grid;gap:8px;margin:12px 0;padding:13px;border:1px solid rgba(240,154,154,.2);border-radius:10px}
+.pt-sold-ledger b{color:#f0aaaa;font-size:9px;letter-spacing:1px}
+.pt-sold-ledger span{color:#b9c8d7;font-size:9px}
+@media(max-width:620px){.pt-fee-settings{grid-template-columns:1fr}.pt-fee-settings small{grid-column:auto}}
