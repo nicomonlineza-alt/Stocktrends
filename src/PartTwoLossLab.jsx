@@ -79,8 +79,14 @@ export default function PartTwoLossLab(){
     current={...row,currentPrice:latest.price,lastCandle:latest.lastCandle,source:latest.source,refreshError:null,lossStreak};
     const netEstimatePct=movePct-2*commissionPct-2*spreadPct;
     const exit=netEstimatePct<=-MAX_PAPER_LOSS_PCT?'Net loss guard reached':(lossStreak>=MAX_CONSECUTIVE_LOSING_CHECKS&&movePct<0?'Consecutive losing checks':'');
-    if(exit)newSales.push({...current,closedAt:new Date().toISOString(),exitReason:exit});
-    else stillOpen.push(current);
+    if(exit){
+     const units=STAKE_ZAR/row.entryPrice;
+     const grossPnlZar=(latest.price-row.entryPrice)*units;
+     const commissionZar=(STAKE_ZAR*commissionPct/100)+(latest.price*units*commissionPct/100);
+     const spreadCostZar=((STAKE_ZAR+latest.price*units)*spreadPct/100);
+     const transactionCostsZar=commissionZar+spreadCostZar;
+     newSales.push({...current,closedAt:new Date().toISOString(),exitReason:exit,resultPct:movePct,grossPnlZar,commissionZar,spreadCostZar,transactionCostsZar,pnlZar:grossPnlZar-transactionCostsZar});
+    }else stillOpen.push(current);
    }catch(error){stillOpen.push({...current,refreshError:error.message})}
   }
   const updated={...active,positions:stillOpen,soldPositions:newSales,lastCheckedAt:new Date().toISOString()};
